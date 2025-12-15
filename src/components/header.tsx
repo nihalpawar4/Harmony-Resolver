@@ -17,27 +17,27 @@ export function Header() {
     const isLandingPage = pathname === "/";
 
     return (
-        <header className="sticky top-0 z-40 glass border-b border-gray-border dark:border-[#334155]">
-            <div className="max-w-6xl mx-auto px-4 sm:px-6">
-                <div className="flex items-center justify-between h-16">
+        <header className="fixed top-0 left-0 right-0 z-50 glass border-b border-gray-border dark:border-[#334155]">
+            <div className="max-w-6xl mx-auto px-3 sm:px-6">
+                <div className="flex items-center justify-between h-14 sm:h-16">
                     {/* Left Side */}
-                    <div className="flex items-center gap-4">
+                    <div className="flex items-center gap-2 sm:gap-4">
                         {isResolvePage && (
                             <Link href="/">
                                 <Button
                                     variant="ghost"
                                     size="icon"
-                                    className="w-10 h-10 rounded-full hover:bg-blush dark:hover:bg-[#FF6B9D]/20"
+                                    className="w-9 h-9 sm:w-10 sm:h-10 rounded-full hover:bg-blush dark:hover:bg-[#FF6B9D]/20"
                                 >
-                                    <ArrowLeft className="w-5 h-5 text-charcoal dark:text-[#F8E8EE]" />
+                                    <ArrowLeft className="w-4 h-4 sm:w-5 sm:h-5 text-charcoal dark:text-[#F8E8EE]" />
                                 </Button>
                             </Link>
                         )}
 
                         {/* Logo */}
-                        <Link href="/" className="flex items-center gap-3 group">
-                            <div className="w-10 h-10 rounded-xl gradient-rose flex items-center justify-center group-hover:scale-105 transition-smooth shadow-warm dark:shadow-glow-pink">
-                                <Heart className="w-5 h-5 text-white fill-white" />
+                        <Link href="/" className="flex items-center gap-2 sm:gap-3 group">
+                            <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl gradient-rose flex items-center justify-center group-hover:scale-105 transition-smooth shadow-warm dark:shadow-glow-pink">
+                                <Heart className="w-4 h-4 sm:w-5 sm:h-5 text-white fill-white" />
                             </div>
                             <div className={cn("hidden", !isResolvePage && "sm:block")}>
                                 <h1 className="font-sans text-lg font-semibold text-charcoal dark:text-[#F8E8EE] leading-tight">
@@ -51,7 +51,7 @@ export function Header() {
                     </div>
 
                     {/* Right Side */}
-                    <div className="flex items-center gap-2 sm:gap-4">
+                    <div className="flex items-center gap-1.5 sm:gap-3">
                         {/* Credits (show on resolve page or when not on landing) */}
                         {!isLandingPage && (
                             <Link href="/upgrade">

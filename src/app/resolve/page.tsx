@@ -269,64 +269,61 @@ export default function ResolvePage() {
 
     return (
         <div className="min-h-screen flex flex-col gradient-warm">
+            {/* Fixed Header */}
             <Header />
 
-            {/* Action Buttons */}
-            <div className="sticky top-16 z-30 glass border-b border-gray-border dark:border-[#334155]">
-                <div className="max-w-3xl mx-auto px-4 py-2 flex items-center justify-between">
-                    <div className="flex items-center gap-2 text-sm text-gray-muted dark:text-[#94A3B8]">
-                        {messages.length > 0 && (
-                            <>
-                                <span className="w-2 h-2 rounded-full bg-rose dark:bg-[#FF6B9D] animate-pulse" />
-                                <span>Session active</span>
-                            </>
-                        )}
-                    </div>
-                    <div className="flex items-center gap-2">
-                        <Button
-                            variant="ghost"
-                            size="sm"
-                            onClick={handleNewSession}
-                            className="h-8 rounded-lg hover:bg-blush dark:hover:bg-[#FF6B9D]/10 text-xs dark:text-[#E2E8F0]"
-                        >
-                            <RefreshCw className="w-3 h-3 mr-1" />
-                            New
-                        </Button>
-                        <Button
-                            variant="ghost"
-                            size="sm"
-                            onClick={handleClearHistory}
-                            className="h-8 rounded-lg hover:bg-coral/20 dark:hover:bg-[#FF6B9D]/10 text-xs dark:text-[#E2E8F0]"
-                        >
-                            <Trash2 className="w-3 h-3 mr-1" />
-                            Clear
-                        </Button>
-                    </div>
+            {/* Spacer for fixed header */}
+            <div className="h-14 sm:h-16 flex-shrink-0" />
+
+            {/* Fixed Action Bar */}
+            <div className="fixed top-14 sm:top-16 left-0 right-0 z-40 glass border-b border-gray-border dark:border-[#334155]">
+                <div className="max-w-3xl mx-auto px-3 sm:px-4 py-1.5 sm:py-2 flex items-center justify-center gap-2">
+                    <Button
+                        variant="ghost"
+                        size="sm"
+                        onClick={handleNewSession}
+                        className="h-8 px-3 rounded-lg hover:bg-blush dark:hover:bg-[#FF6B9D]/10 text-xs dark:text-[#E2E8F0]"
+                    >
+                        <RefreshCw className="w-3.5 h-3.5 mr-1.5" />
+                        New
+                    </Button>
+                    <Button
+                        variant="ghost"
+                        size="sm"
+                        onClick={handleClearHistory}
+                        className="h-8 px-3 rounded-lg hover:bg-coral/20 dark:hover:bg-[#FF6B9D]/10 text-xs dark:text-[#E2E8F0]"
+                    >
+                        <Trash2 className="w-3.5 h-3.5 mr-1.5" />
+                        Clear
+                    </Button>
                 </div>
             </div>
 
+            {/* Spacer for fixed action bar */}
+            <div className="h-10 sm:h-11 flex-shrink-0" />
+
             {/* Chat Area */}
             <div className="flex-1 overflow-hidden">
-                <ScrollArea className="h-[calc(100vh-220px)] sm:h-[calc(100vh-200px)]">
-                    <div className="max-w-3xl mx-auto px-4 sm:px-6 py-6">
+                <ScrollArea className="h-[calc(100vh-180px)] sm:h-[calc(100vh-190px)]">
+                    <div className="max-w-3xl mx-auto px-3 sm:px-6 py-4 sm:py-6">
                         {/* Welcome Message */}
                         {showWelcome && messages.length === 0 && (
-                            <div className="flex flex-col items-center justify-center min-h-[50vh] text-center stagger-children">
-                                <div className="w-20 h-20 rounded-2xl gradient-rose flex items-center justify-center mb-6 animate-heartbeat shadow-warm dark:shadow-glow-pink">
-                                    <Heart className="w-10 h-10 text-white fill-white" />
+                            <div className="flex flex-col items-center justify-center min-h-[45vh] sm:min-h-[50vh] text-center stagger-children">
+                                <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl gradient-rose flex items-center justify-center mb-4 sm:mb-6 animate-heartbeat shadow-warm dark:shadow-glow-pink">
+                                    <Heart className="w-8 h-8 sm:w-10 sm:h-10 text-white fill-white" />
                                 </div>
-                                <h1 className="text-2xl sm:text-3xl font-sans font-bold text-charcoal dark:text-[#F8E8EE] mb-4">
+                                <h1 className="text-xl sm:text-3xl font-sans font-bold text-charcoal dark:text-[#F8E8EE] mb-3 sm:mb-4">
                                     Hello, I&apos;m Harmony 💕
                                 </h1>
-                                <p className="text-gray-body dark:text-[#E2E8F0] max-w-md mb-8 leading-relaxed">
+                                <p className="text-sm sm:text-base text-gray-body dark:text-[#E2E8F0] max-w-md mb-6 sm:mb-8 leading-relaxed px-2">
                                     I&apos;m here to help you navigate relationship challenges with
                                     empathy and understanding. Share what&apos;s on your heart, and
                                     I&apos;ll offer loving guidance.
                                 </p>
 
                                 {/* Quick Prompts */}
-                                <div className="space-y-3 w-full max-w-md">
-                                    <p className="text-sm font-medium text-charcoal dark:text-[#F8E8EE] mb-2">
+                                <div className="space-y-2 sm:space-y-3 w-full max-w-md px-2">
+                                    <p className="text-xs sm:text-sm font-medium text-charcoal dark:text-[#F8E8EE] mb-2">
                                         Try sharing something like:
                                     </p>
                                     <button
@@ -336,7 +333,7 @@ export default function ResolvePage() {
                                             )
                                         }
                                         disabled={isLoading || credits <= 0}
-                                        className="w-full p-4 text-left rounded-xl bg-blush dark:bg-[#1E293B] hover:bg-blush-light dark:hover:bg-[#334155] border border-coral/30 dark:border-[#FF6B9D]/20 transition-smooth text-sm text-gray-body dark:text-[#E2E8F0] disabled:opacity-50 disabled:cursor-not-allowed shadow-soft"
+                                        className="w-full p-3 sm:p-4 text-left rounded-xl bg-blush dark:bg-[#1E293B] hover:bg-blush-light dark:hover:bg-[#334155] border border-coral/30 dark:border-[#FF6B9D]/20 transition-smooth text-xs sm:text-sm text-gray-body dark:text-[#E2E8F0] disabled:opacity-50 disabled:cursor-not-allowed shadow-soft"
                                     >
                                         💬 &quot;My partner and I had a fight about chores...&quot;
                                     </button>
@@ -347,7 +344,7 @@ export default function ResolvePage() {
                                             )
                                         }
                                         disabled={isLoading || credits <= 0}
-                                        className="w-full p-4 text-left rounded-xl bg-white dark:bg-[#1E293B] hover:bg-blush-lighter dark:hover:bg-[#334155] border border-gray-border dark:border-[#334155] transition-smooth text-sm text-gray-body dark:text-[#E2E8F0] disabled:opacity-50 disabled:cursor-not-allowed shadow-soft"
+                                        className="w-full p-3 sm:p-4 text-left rounded-xl bg-white dark:bg-[#1E293B] hover:bg-blush-lighter dark:hover:bg-[#334155] border border-gray-border dark:border-[#334155] transition-smooth text-xs sm:text-sm text-gray-body dark:text-[#E2E8F0] disabled:opacity-50 disabled:cursor-not-allowed shadow-soft"
                                     >
                                         💬 &quot;My friend doesn&apos;t make time for me anymore...&quot;
                                     </button>
@@ -358,7 +355,7 @@ export default function ResolvePage() {
                                             )
                                         }
                                         disabled={isLoading || credits <= 0}
-                                        className="w-full p-4 text-left rounded-xl bg-blush dark:bg-[#1E293B] hover:bg-blush-light dark:hover:bg-[#334155] border border-coral/30 dark:border-[#FF6B9D]/20 transition-smooth text-sm text-gray-body dark:text-[#E2E8F0] disabled:opacity-50 disabled:cursor-not-allowed shadow-soft"
+                                        className="w-full p-3 sm:p-4 text-left rounded-xl bg-blush dark:bg-[#1E293B] hover:bg-blush-light dark:hover:bg-[#334155] border border-coral/30 dark:border-[#FF6B9D]/20 transition-smooth text-xs sm:text-sm text-gray-body dark:text-[#E2E8F0] disabled:opacity-50 disabled:cursor-not-allowed shadow-soft"
                                     >
                                         💬 &quot;My partner and I have different love languages...&quot;
                                     </button>
@@ -366,9 +363,9 @@ export default function ResolvePage() {
 
                                 {/* Credits Warning */}
                                 {credits <= 5 && credits > 0 && (
-                                    <div className="mt-6 p-4 rounded-xl bg-coral/20 dark:bg-[#FF6B9D]/10 border border-coral/30 dark:border-[#FF6B9D]/30 flex items-center gap-3 max-w-md">
+                                    <div className="mt-4 sm:mt-6 p-3 sm:p-4 rounded-xl bg-coral/20 dark:bg-[#FF6B9D]/10 border border-coral/30 dark:border-[#FF6B9D]/30 flex items-center gap-3 max-w-md mx-2">
                                         <AlertCircle className="w-5 h-5 text-rose dark:text-[#FF6B9D] flex-shrink-0" />
-                                        <p className="text-sm text-charcoal dark:text-[#F8E8EE]">
+                                        <p className="text-xs sm:text-sm text-charcoal dark:text-[#F8E8EE]">
                                             You have {credits} session{credits !== 1 ? "s" : ""} remaining.{" "}
                                             <Link href="/upgrade" className="font-medium underline underline-offset-2 text-rose dark:text-[#FF6B9D]">
                                                 Upgrade
@@ -381,7 +378,7 @@ export default function ResolvePage() {
                         )}
 
                         {/* Messages */}
-                        <div className="space-y-6">
+                        <div className="space-y-4 sm:space-y-6">
                             {messages.map((message, index) => (
                                 <ChatBubble
                                     key={message.id}
@@ -400,7 +397,7 @@ export default function ResolvePage() {
             </div>
 
             {/* Input Area - Fixed at Bottom */}
-            <div className="sticky bottom-0 pb-4 pt-2 px-4 sm:px-6 bg-gradient-to-t from-white dark:from-[#0F172A] via-white/95 dark:via-[#0F172A]/95 to-transparent">
+            <div className="fixed bottom-0 left-0 right-0 z-40 pb-3 sm:pb-4 pt-2 px-3 sm:px-6 bg-gradient-to-t from-white dark:from-[#0F172A] via-white/95 dark:via-[#0F172A]/95 to-transparent">
                 <div className="max-w-3xl mx-auto">
                     <InputBar
                         onSend={handleSend}
@@ -415,8 +412,10 @@ export default function ResolvePage() {
                 </div>
             </div>
 
-            {/* Disclaimer Banner */}
-            <DisclaimerBanner />
+            {/* Disclaimer Banner - Hidden on mobile to prevent overlap */}
+            <div className="hidden sm:block">
+                <DisclaimerBanner />
+            </div>
 
             {/* No Credits Modal */}
             {showNoCredits && (
